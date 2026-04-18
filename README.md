@@ -1,53 +1,189 @@
-# Getting Started with Create React App
+# Academic Portal - Student Marks Management System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A comprehensive React-based academic portal with Firebase authentication and Firestore database for managing student marks and results.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+### 🔐 Authentication & Authorization
+- Role-based login (Student / Faculty)
+- Firebase Authentication with email/password
+- Password reset functionality
+- Admin-controlled user management
 
-### `npm start`
+### 📊 Student Dashboard
+- View personal marks in a detailed table format
+- Filter by Semester and Test Type
+- Color-coded results (Pass/Fail/Absent)
+- Responsive table with all required columns
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 👨‍🏫 Faculty Dashboard
+- Add/Edit student marks
+- Manage all student results
+- Filter by student
+- Real-time updates with Firestore
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### ⚙️ Admin Panel
+- Create new users (Students/Faculty)
+- Manage user accounts
+- Assign roles and permissions
 
-### `npm test`
+## Tech Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Frontend**: React.js, React Router
+- **Styling**: CSS3 with modern design
+- **Backend**: Firebase (Authentication + Firestore)
+- **Deployment**: Ready for web hosting
 
-### `npm run build`
+## Setup Instructions
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 1. Firebase Configuration
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+1. Create a new Firebase project at [https://console.firebase.google.com/](https://console.firebase.google.com/)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+2. Enable Authentication:
+   - Go to Authentication > Sign-in method
+   - Enable "Email/Password" provider
 
-### `npm run eject`
+3. Enable Firestore Database:
+   - Go to Firestore Database
+   - Create database in production mode
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+4. Get your Firebase config:
+   - Go to Project Settings > General
+   - Scroll to "Your apps" section
+   - Click "Add app" > Web app
+   - Copy the config object
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+5. Update `src/services/firebase.js`:
+   ```javascript
+   const firebaseConfig = {
+     apiKey: "your-api-key",
+     authDomain: "your-project.firebaseapp.com",
+     projectId: "your-project-id",
+     storageBucket: "your-project.appspot.com",
+     messagingSenderId: "123456789",
+     appId: "your-app-id"
+   };
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 2. Install Dependencies
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm install
+```
 
-## Learn More
+### 3. Firestore Data Structure
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The app expects the following Firestore collections:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+#### `users` collection:
+```json
+{
+  "userId": {
+    "name": "John Doe",
+    "email": "john@example.com",
+    "role": "student" | "faculty",
+    "createdAt": "timestamp"
+  }
+}
+```
 
-### Code Splitting
+#### `results` collection:
+```json
+{
+  "resultId": {
+    "studentId": "firebase-user-id",
+    "studentName": "John Doe",
+    "subjectCode": "MATH101",
+    "subjectName": "Mathematics",
+    "testName": "CIA",
+    "semester": "Semester 1",
+    "date": "2024-01-15",
+    "day": "Monday",
+    "fromHr": "10:00",
+    "toHr": "11:00",
+    "timeSlot": "10:00 - 11:00",
+    "maxMarks": 100,
+    "passMarks": 40,
+    "marks": 85,
+    "result": "Pass" | "Fail" | "Absent",
+    "createdAt": "timestamp",
+    "updatedAt": "timestamp"
+  }
+}
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### 4. Run the Application
+
+```bash
+npm start
+```
+
+The app will run on `http://localhost:3000`
+
+## Usage
+
+### First Time Setup
+1. Use the Admin Panel to create user accounts
+2. Faculty can add student marks
+3. Students can view their results
+
+### Demo Credentials
+- Create users through Admin Panel or Firebase Console
+- Use email/password authentication
+
+## Features Overview
+
+### Student Dashboard
+- **Table Columns**: Sub, Subject Code, Subject Name, Date, Day, From Hr/To Hr, Max Mark, To Pass, Marks, Result
+- **Filters**: Semester, Test Type
+- **Color Coding**: Green (Pass), Red (Fail), Brown (Absent)
+
+### Faculty Dashboard
+- Add new marks with comprehensive form
+- Edit existing marks
+- Delete marks
+- Filter by student
+- Auto-calculation of pass/fail based on marks
+
+### Admin Panel
+- Create new users with roles
+- View all users
+- Delete users
+- Manage access permissions
+
+## Security Features
+
+- Firebase Authentication for secure login
+- Role-based access control
+- Password reset functionality
+- Protected routes based on user roles
+
+## Responsive Design
+
+- Mobile-friendly interface
+- Responsive tables and forms
+- Modern UI with gradients and shadows
+
+## Future Enhancements
+
+- Email notifications for results
+- PDF report generation
+- Bulk import/export of marks
+- Advanced analytics and reporting
+- Mobile app version
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
 
 ### Analyzing the Bundle Size
 

@@ -1,0 +1,3 @@
+student1@gmail.com,123,student
+faculty1@gmail.com,123,faculty
+anand@gmail.com,123,student
