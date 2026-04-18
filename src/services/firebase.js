@@ -22,4 +22,7 @@ export const db = {
   })
 };
 
-export default { auth, db };
+// ✅ FIX HERE
+const firebaseMock = { auth, db };
+
+export default firebaseMock;
